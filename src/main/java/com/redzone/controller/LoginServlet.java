@@ -70,6 +70,8 @@ public class LoginServlet extends HttpServlet {
                 }
                 response.sendRedirect(request.getContextPath() + "/profile");
             }
+        } else {
+            response.sendRedirect(request.getContextPath() + "/index.jsp?error=invalid");
         }
     }
 }

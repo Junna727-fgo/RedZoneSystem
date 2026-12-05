@@ -14,6 +14,7 @@
     int pendingQrCount = 0;
     int pendingTopUpCount = 0;
     int pendingServiceCount = 0;
+    int totalGamesCount = 0;
     int unreadMsg = TinNhanStore.countUnread();
 
     try {
@@ -65,6 +66,15 @@
                  ResultSet rs3 = ps3.executeQuery()) {
                 if (rs3.next()) {
                     pendingServiceCount = rs3.getInt(1);
+                }
+            }
+
+            // 5. Tổng số tựa game trong bảng KHO_GAME
+            try (PreparedStatement ps4 = conn.prepareStatement(
+                    "IF OBJECT_ID('KHO_GAME', 'U') IS NOT NULL SELECT COUNT(*) FROM KHO_GAME ELSE SELECT 0");
+                 ResultSet rs4 = ps4.executeQuery()) {
+                if (rs4.next()) {
+                    totalGamesCount = rs4.getInt(1);
                 }
             }
         }
@@ -157,6 +167,7 @@
             padding: 1.2rem 0.9rem;
             margin: 0;
             flex: 1;
+            overflow-y: auto;
         }
 
         .sidebar-item {
@@ -171,7 +182,7 @@
             color: var(--text-muted);
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
             border-radius: 8px;
             transition: all 0.25s ease;
@@ -355,7 +366,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0.85rem 0.6rem;
+            padding: 0.75rem 0.6rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.07);
             transition: background 0.2s;
         }
@@ -383,7 +394,7 @@
         }
 
         .task-text {
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             font-weight: 600;
             color: #e2e8f0;
         }
@@ -403,7 +414,7 @@
             .sidebar {
                 width: 75px;
             }
-            .sidebar-brand span, .sidebar-link span {
+            .sidebar-brand span, .sidebar-link span, .sidebar-link .badge {
                 display: none;
             }
             .main-panel {
@@ -451,6 +462,15 @@
                 <a href="phong-may" class="sidebar-link">
                     <i class="fa-solid fa-desktop"></i>
                     <span>Phòng &amp; Máy Trạm</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="games" class="sidebar-link">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Kho Game PC</span>
+                    <% if (totalGamesCount > 0) { %>
+                        <span class="badge bg-info text-dark ms-auto"><%= totalGamesCount %></span>
+                    <% } %>
                 </a>
             </li>
             <li class="sidebar-item">
@@ -608,7 +628,7 @@
                                 <h5 class="card-title-custom">Tác Vụ Quản Trị Hệ Thống</h5>
                                 <div class="card-subtitle-custom">Phím tắt xử lý nhanh các nghiệp vụ Admin</div>
                             </div>
-                            <span class="badge bg-primary">5 Module</span>
+                            <span class="badge bg-primary">6 Module</span>
                         </div>
 
                         <ul class="task-list">
@@ -637,6 +657,15 @@
                                 </div>
                                 <div class="task-actions">
                                     <a href="phong-may" title="Truy cập"><i class="fa-solid fa-pen-to-square"></i></a>
+                                </div>
+                            </li>
+                            <li class="task-item">
+                                <div class="task-left">
+                                    <input type="checkbox" class="task-checkbox" checked>
+                                    <span class="task-text">Quản lý Kho Game PC (Thêm, Xóa, Sửa &amp; Ảnh bìa) (<%= totalGamesCount %> game)</span>
+                                </div>
+                                <div class="task-actions">
+                                    <a href="games" title="Mở Kho Game PC"><i class="fa-solid fa-gamepad"></i></a>
                                 </div>
                             </li>
                             <li class="task-item">

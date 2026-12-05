@@ -270,6 +270,65 @@
             0%, 100% { height: 4px; }
             50% { height: 14px; }
         }
+
+        /* 6. Thanh thông tin liên hệ & nút định vị Google Maps */
+        .p3r-contact-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 26px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            color: #cfe4ff;
+            z-index: 20;
+            background: rgba(3, 12, 32, 0.85);
+            padding: 7px 14px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-right: 3px solid #00e5ff;
+            backdrop-filter: blur(8px);
+        }
+        .p3r-contact-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .p3r-contact-bar i {
+            color: #00e5ff;
+        }
+        .map-pin-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 229, 255, 0.16);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-left: 2px;
+            transition: all 0.2s ease;
+        }
+        .map-pin-btn:hover {
+            background: #00e5ff;
+            color: #020a18;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .p3r-contact-bar {
+                left: 12px;
+                right: 12px;
+                bottom: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 11px;
+                gap: 8px;
+            }
+        }
         @media (max-width: 576px) {
             .p3r-bgm-hud { top: 14px; left: 14px; }
             .p3r-bgm-track { display: none; }
@@ -387,6 +446,22 @@
             </form>
         </section>
     </main>
+
+    <!-- Thanh thông tin liên hệ & định vị Google Maps -->
+    <div class="p3r-contact-bar">
+        <span><i class="fa-solid fa-phone"></i> 0378429017</span>
+        <span><i class="fa-solid fa-envelope"></i> huydtgts03177@fpt.edu.vn</span>
+        <span>
+            <i class="fa-solid fa-building"></i> 124 Phan Đăng Lưu
+            <a href="https://www.google.com/maps/search/?api=1&query=124+Phan+Dang+Luu,+Phu+Nhuan,+Ho+Chi+Minh"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="map-pin-btn"
+               title="Mở Google Maps: 124 Phan Đăng Lưu">
+                <i class="fa-solid fa-location-dot" style="color: inherit;"></i>
+            </a>
+        </span>
+    </div>
 
     <script>
         // 1. Tự cập nhật HUD ngày giờ P3R

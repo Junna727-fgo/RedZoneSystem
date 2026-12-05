@@ -65,7 +65,7 @@
     <title>Quản Lý Tài Khoản &amp; Nạp Tiền - RedZone Admin</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/font-override.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/font-override.css?v=2">
     <style>
         :root {
             --bg-abyss: #030a18;
@@ -126,7 +126,11 @@
         .form-p3r {
             background-color: var(--input-bg) !important;
             border: 1px solid var(--border) !important;
-            color: #fff !important;
+            color: #ffffff !important;
+        }
+        .form-p3r::placeholder {
+            color: #8fb4df !important;
+            opacity: 0.85 !important;
         }
         .form-p3r:focus {
             background-color: #09204d !important;
@@ -149,21 +153,31 @@
         }
         .table-p3r {
             --bs-table-bg: #07193d;
-            --bs-table-color: #e6f2ff;
+            --bs-table-color: #f1f5f9;
+            --bs-table-striped-color: #f1f5f9;
+            --bs-table-hover-color: #ffffff;
             --bs-table-border-color: rgba(143, 180, 223, 0.18);
-            --bs-table-striped-bg: #091f4a;
             --bs-table-hover-bg: rgba(0, 229, 255, 0.1);
         }
         .table-p3r thead th {
-            background: #0d327d;
-            color: var(--cyan);
+            background-color: #0d327d !important;
+            color: var(--cyan) !important;
             font-weight: 800;
             font-size: 0.82rem;
             text-transform: uppercase;
             border-bottom: 2px solid var(--cyan);
             padding: 0.9rem 0.75rem;
         }
-        .table-p3r td { vertical-align: middle; padding: 0.85rem 0.75rem; }
+        .table-p3r tbody td {
+            color: #f1f5f9 !important;
+            background-color: #07193d !important;
+            vertical-align: middle;
+            padding: 0.85rem 0.75rem;
+        }
+        .table-p3r tbody tr:hover td {
+            background-color: #0b2354 !important;
+            color: #ffffff !important;
+        }
         .modal-p3r .modal-content {
             background: #061636;
             border: 1px solid var(--cyan);
@@ -227,11 +241,11 @@
                             <tbody>
                                 <c:forEach var="tp" items="${pendingTopUps}">
                                     <tr>
-                                        <td class="fw-bold text-info">#${tp.orderId}</td>
+                                        <td class="fw-bold" style="color: var(--cyan) !important;">#${tp.orderId}</td>
                                         <td class="fw-bold text-white">${tp.fullName} (${tp.username})</td>
                                         <td><span class="badge bg-primary">${tp.machineCode}</span></td>
                                         <td>${tp.itemName}</td>
-                                        <td class="fw-bold text-success fs-5">
+                                        <td class="fw-bold fs-5" style="color: #00f5a0 !important;">
                                             +<fmt:formatNumber value="${tp.amount}" maxFractionDigits="0"/> VNĐ
                                         </td>
                                         <td class="text-end text-nowrap">
@@ -297,7 +311,7 @@
         <!-- BẢNG DANH SÁCH TÀI KHOẢN -->
         <div class="p3r-card overflow-hidden">
             <div class="table-responsive">
-                <table class="table table-p3r table-striped table-hover mb-0">
+                <table class="table table-p3r table-hover mb-0">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -312,9 +326,9 @@
                     <tbody>
                         <c:forEach var="u" items="${userList}">
                             <tr>
-                                <td class="fw-bold text-info">#${u.id}</td>
+                                <td class="fw-bold" style="color: var(--cyan) !important;">#${u.id}</td>
                                 <td class="fw-bold text-white">${u.username}</td>
-                                <td>${u.fullName}</td>
+                                <td style="color: #f1f5f9 !important;">${u.fullName}</td>
                                 <td>
                                     <c:choose>
                                         <c:when test="${u.role == 'Admin'}"><span class="badge bg-danger">ADMIN</span></c:when>
@@ -335,7 +349,7 @@
                                         </c:otherwise>
                                     </c:choose>
                                 </td>
-                                <td class="fw-bold" style="color: var(--cyan);">
+                                <td class="fw-bold" style="color: var(--cyan) !important;">
                                     <fmt:formatNumber value="${u.balance}" type="number" maxFractionDigits="0"/> VNĐ
                                 </td>
                                 <td class="text-end text-nowrap">

@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/p3r-theme.css">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/font-override.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
         body.p3r-client-body {
             background: radial-gradient(circle at 22% 24%, #0e3888 0%, #061430 50%, #020814 100%);

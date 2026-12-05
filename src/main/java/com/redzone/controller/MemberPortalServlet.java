@@ -1,6 +1,7 @@
 package com.redzone.controller;
 
 import com.redzone.dao.DichVuDAO;
+import com.redzone.dao.GameDAO;
 import com.redzone.dao.UserDAO;
 import com.redzone.model.*;
 import com.redzone.util.TinNhanStore;
@@ -74,13 +75,33 @@ public class MemberPortalServlet extends HttpServlet {
             session.setAttribute("chatHistory", chats);
         }
 
+        // Lấy danh sách Game trực tiếp từ bảng KHO_GAME trong SQL Server (đồng bộ 100% với Admin)
         List<String[]> gameList = new ArrayList<>();
-        gameList.add(new String[]{"League of Legends", "MOBA • Riot Games", "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=80", "HOT", "MOBA"});
-        gameList.add(new String[]{"VALORANT", "FPS • Riot Games", "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&q=80", "HOT", "FPS"});
-        gameList.add(new String[]{"Counter-Strike 2", "FPS • Valve", "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400&q=80", "ESPORTS", "FPS"});
-        gameList.add(new String[]{"FC Online (FIFA)", "Sports • EA", "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&q=80", "POPULAR", "SPORTS"});
-        gameList.add(new String[]{"PUBG: Battlegrounds", "Battle Royale • Krafton", "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&q=80", "FPS", "BATTLE ROYALE"});
-        gameList.add(new String[]{"Genshin Impact", "RPG • HoYoverse", "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=400&q=80", "RPG", "RPG"});
+        try {
+            GameDAO gameDAO = new GameDAO();
+            for (Game g : gameDAO.getAllGames()) {
+                String img = (g.getHinhAnh() != null && !g.getHinhAnh().trim().isEmpty())
+                        ? g.getHinhAnh().trim()
+                        : "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=80";
+                gameList.add(new String[]{
+                        g.getTenGame(),
+                        g.getNhaPhatHanh(),
+                        img,
+                        g.getTag() != null ? g.getTag() : "HOT",
+                        g.getTheLoai() != null ? g.getTheLoai() : "ALL"
+                });
+            }
+        } catch (Exception ignored) {}
+
+        // Dự phòng nếu bảng KHO_GAME chưa có dữ liệu
+        if (gameList.isEmpty()) {
+            gameList.add(new String[]{"League of Legends", "MOBA • Riot Games", "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=80", "HOT", "MOBA"});
+            gameList.add(new String[]{"VALORANT", "FPS • Riot Games", "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&q=80", "HOT", "FPS"});
+            gameList.add(new String[]{"Counter-Strike 2", "FPS • Valve", "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400&q=80", "ESPORTS", "FPS"});
+            gameList.add(new String[]{"FC Online (FIFA)", "Sports • EA", "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&q=80", "POPULAR", "SPORTS"});
+            gameList.add(new String[]{"PUBG: Battlegrounds", "Battle Royale • Krafton", "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&q=80", "FPS", "BATTLE ROYALE"});
+            gameList.add(new String[]{"Genshin Impact", "RPG • HoYoverse", "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=400&q=80", "RPG", "RPG"});
+        }
         session.setAttribute("gameList", gameList);
 
         List<String[]> gearList = new ArrayList<>();

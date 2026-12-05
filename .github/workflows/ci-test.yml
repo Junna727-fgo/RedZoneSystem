@@ -1,0 +1,43 @@
+name: RedZone Automation CI
+
+on:
+  push:
+    branches: [ main, master, test ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      test_group:
+        description: 'Chon nhom test (smoke hoac all)'
+        required: true
+        default: 'smoke'
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run Smoke Tests
+        run: mvn test -Dgroups=smoke
+
+      - name: Run All Unit Tests
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.test_group == 'all'
+        run: mvn test
+
+      - name: Upload Test Reports to Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: redzone-test-reports
+          path: |
+            target/surefire-reports/
+            test-output/
