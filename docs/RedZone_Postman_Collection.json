@@ -1,0 +1,905 @@
+{
+  "info": {
+    "_postman_id": "8eed8498-24e8-42d2-8f1f-ce2d54b1d30e",
+    "name": "RedZone System - API & HTTP Tests",
+    "description": "Bộ kiểm thử API & HTTP cho dự án RedZoneSystem (Member, VietQR ACB, Admin CRUD Game, AuthFilter & Negative Tests).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60801396",
+    "_collection_link": "https://go.postman.co/collection/60801396-8eed8498-24e8-42d2-8f1f-ce2d54b1d30e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Login Member",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Đăng nhập Member thành công (302 -> /profile)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/profile\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "member1"
+            },
+            {
+              "key": "password",
+              "value": "123456"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Chan Member Vao Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"AuthFilter chặn Member vào trang Admin\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"error=unauthorized\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/duyet-qr",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "duyet-qr"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Mo Trang Ho So Member",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Tải trang hồ sơ Member thành công\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.include(\"REDZONE GAMING\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/profile",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - API Tru Gio Choi JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"API tickPlayTime trả về JSON chuẩn\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.status).to.eql(\"OK\");",
+              "    pm.expect(data.balance).to.be.a(\"number\");",
+              "    pm.expect(data.remainingMinutes).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "tickPlayTime"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/member",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "member"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Tao Don Nap VietQR",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Gửi yêu cầu nạp VietQR thành công\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.include(\"Đã gửi yêu cầu nạp\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "topUp"
+            },
+            {
+              "key": "amount",
+              "value": "20000"
+            },
+            {
+              "key": "method",
+              "value": "TRANSFER"
+            },
+            {
+              "key": "machineCode",
+              "value": "VIP-01"
+            },
+            {
+              "key": "transferCode",
+              "value": "RZ NAP POSTMAN 01"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/member",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "member"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Login Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Đăng nhập Admin thành công (302 -> /admin/dashboard)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/admin/dashboard\");",
+              "});",
+              "",
+              "pm.test(\"Đã lưu cookie JSESSIONID phiên Admin\", function () {",
+              "    pm.expect(pm.cookies.has(\"JSESSIONID\")).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "value": "123456"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Admin Duyet QR Lan 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duyệt đơn VietQR lần 1 thành công (msg=approved)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"msg=approved\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "approve"
+            },
+            {
+              "key": "orderId",
+              "value": "6"
+            },
+            {
+              "key": "status",
+              "value": "PENDING"
+            },
+            {
+              "key": "type",
+              "value": "ALL"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/admin/duyet-qr",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "duyet-qr"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Admin Duyet QR Lan 2 (Chống cộng tiền đúp)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chặn duyệt đúp cùng 1 đơn hàng (msg=failed)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"msg=failed\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "action",
+              "value": "approve"
+            },
+            {
+              "key": "orderId",
+              "value": "6"
+            },
+            {
+              "key": "status",
+              "value": "PENDING"
+            },
+            {
+              "key": "type",
+              "value": "ALL"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/admin/duyet-qr",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "duyet-qr"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09a - Admin Dashboard",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Trang Admin tải 200 OK và không dính lỗi 500/Exception\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"HTTP Status 500\");",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09b - Admin Bao Cao",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Trang Admin tải 200 OK và không dính lỗi 500/Exception\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"HTTP Status 500\");",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/bao-cao",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "bao-cao"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09c - Admin Phong May",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Trang Admin tải 200 OK và không dính lỗi 500/Exception\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"HTTP Status 500\");",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/phong-may",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "phong-may"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09d - Admin Dich Vu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Trang Admin tải 200 OK và không dính lỗi 500/Exception\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"HTTP Status 500\");",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/dich-vu",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "dich-vu"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09e - Admin Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Trang Admin tải 200 OK và không dính lỗi 500/Exception\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"HTTP Status 500\");",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09f - Admin Tin Nhan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Trang Admin tải 200 OK và không dính lỗi 500/Exception\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"HTTP Status 500\");",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/tin-nhan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "tin-nhan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Admin Xem Danh Sach Game",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Tải danh sách Kho Game thành công (200 OK)\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.expect(html).to.not.include(\"Exception\");",
+              "    pm.expect(html.toLowerCase()).to.include(\"game\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/games",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "games"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Admin Them Game (HTTP POST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Thêm Game thành công (302 -> /admin/games)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/admin/games\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "type",
+              "value": "add"
+            },
+            {
+              "key": "tenGame",
+              "value": "Test Postman Game"
+            },
+            {
+              "key": "nhaPhatHanh",
+              "value": "RedZone Studio"
+            },
+            {
+              "key": "theLoai",
+              "value": "FPS"
+            },
+            {
+              "key": "tag",
+              "value": "Hot"
+            },
+            {
+              "key": "hinhAnh",
+              "value": "https://via.placeholder.com/150"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/admin/games",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "games"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Dang Xuat (Logout)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Đăng xuất thành công và đẩy về trang đăng nhập\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"index.jsp\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/logout",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Chan Truy Cap Sau Khi Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Session đã bị hủy, AuthFilter chặn vào Admin\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"error=login_required\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14 - Dang Nhap Sai Mat Khau",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sai mật khẩu bị từ chối với error=invalid\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"error=invalid\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "member1"
+            },
+            {
+              "key": "password",
+              "value": "saimatkhau"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Dang Ky Trung Username",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Từ chối đăng ký trùng username và không lỗi 500\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+              "    if (pm.response.code === 302) {",
+              "        const loc = pm.response.headers.get(\"Location\") || \"\";",
+              "        pm.expect(loc).to.not.include(\"/profile\");",
+              "        pm.expect(loc).to.not.include(\"success\");",
+              "    } else {",
+              "        const html = pm.response.text();",
+              "        pm.expect(html).to.not.include(\"Exception\");",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "member1"
+            },
+            {
+              "key": "password",
+              "value": "123456"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
